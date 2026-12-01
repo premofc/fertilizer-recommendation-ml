@@ -1,12 +1,18 @@
+import os
 import pickle
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_PATH = os.path.join(ROOT_DIR, 'data', 'f2.csv')
+MODELS_DIR = os.path.join(ROOT_DIR, 'models')
+os.makedirs(MODELS_DIR, exist_ok=True)
+
 # Load the dataset
 try:
-    data = pd.read_csv('f2.csv')
+    data = pd.read_csv(DATA_PATH)
     
     # Encode categorical variables
     encode_soil = LabelEncoder()
@@ -29,11 +35,11 @@ try:
     model.fit(X_train, y_train)
     
     # Save the model
-    with open("classifier.pkl", "wb") as f:
+    with open(os.path.join(MODELS_DIR, "classifier.pkl"), "wb") as f:
         pickle.dump(model, f)
     
     # Save the fertilizer label encoder
-    with open("fertilizer.pkl", "wb") as f:
+    with open(os.path.join(MODELS_DIR, "fertilizer.pkl"), "wb") as f:
         pickle.dump(encode_ferti, f)
     
     print("Model trained and saved successfully!")
@@ -41,6 +47,6 @@ try:
     print(f"Test accuracy: {model.score(X_test, y_test):.4f}")
     
 except FileNotFoundError:
-    print("Error: f2.csv file not found. Please ensure the dataset file exists.")
+    print(f"Error: {DATA_PATH} file not found. Please ensure the dataset file exists.")
 except Exception as e:
     print(f"Error: {e}")

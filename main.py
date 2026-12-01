@@ -4,6 +4,11 @@ import os
 
 app = Flask(__name__)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODELS_DIR = os.path.join(BASE_DIR, "models")
+CLASSIFIER_PATH = os.path.join(MODELS_DIR, "classifier.pkl")
+FERTILIZER_PATH = os.path.join(MODELS_DIR, "fertilizer.pkl")
+
 # Pre-load models on startup
 model = None
 ferti = None
@@ -15,29 +20,29 @@ def load_models():
     
     try:
         # Check if files exist
-        if not os.path.exists('classifier.pkl'):
-            print("ERROR: classifier.pkl not found!")
-            print("Please run 'python retrain.py' to generate the model files.")
+        if not os.path.exists(CLASSIFIER_PATH):
+            print(f"ERROR: {CLASSIFIER_PATH} not found!")
+            print("Please run 'python scripts/retrain.py' to generate the model files.")
             return None, None
-        if not os.path.exists('fertilizer.pkl'):
-            print("ERROR: fertilizer.pkl not found!")
-            print("Please run 'python retrain.py' to generate the model files.")
+        if not os.path.exists(FERTILIZER_PATH):
+            print(f"ERROR: {FERTILIZER_PATH} not found!")
+            print("Please run 'python scripts/retrain.py' to generate the model files.")
             return None, None
             
-        with open('classifier.pkl', 'rb') as f:
+        with open(CLASSIFIER_PATH, 'rb') as f:
             model = pickle.load(f)
-        with open('fertilizer.pkl', 'rb') as f:
+        with open(FERTILIZER_PATH, 'rb') as f:
             ferti = pickle.load(f)
-        print("✓ Models loaded successfully!")
+        print("Models loaded successfully!")
         return model, ferti
     except FileNotFoundError as e:
         print(f"ERROR: Model file not found - {e}")
-        print("Please run 'python retrain.py' to generate the model files.")
+        print("Please run 'python scripts/retrain.py' to generate the model files.")
         return None, None
     except Exception as e:
         print(f"ERROR loading models: {e}")
         print("The model files may be corrupted or incompatible.")
-        print("Please run 'python retrain.py' to regenerate the model files.")
+        print("Please run 'python scripts/retrain.py' to regenerate the model files.")
         return None, None
 
 # Load models when app starts

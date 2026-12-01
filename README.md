@@ -1,6 +1,49 @@
-# Fertilizer_Recommendation_System
+# Fertilizer Recommendation System
 
-This project is a Fertilizer Recommendation System that assists farmers in selecting the appropriate fertilizers for their crops. It takes into account various environmental and soil factors to make precise fertilizer recommendations, ultimately improving crop yield and reducing the cost of unnecessary fertilizer use
+An ML-powered web application built with **Flask** and **scikit-learn** that assists farmers in selecting the optimal fertilizer, dosage, application method, and irrigation schedule based on soil nutrients (N, P, K), soil type, crop type, and real-time weather conditions.
+
+## Project Structure
+
+```text
+fertilizer-recommendation-ml/
+├── main.py                  # Flask web application & decision-support API
+├── requirements.txt         # Python dependencies
+├── data/
+│   └── f2.csv               # Soil, crop & fertilizer training dataset
+├── models/
+│   ├── classifier.pkl       # Trained Random Forest / Decision Tree model
+│   └── fertilizer.pkl       # LabelEncoder for fertilizer classes
+├── templates/               # Flask HTML templates
+│   ├── plantindex.html
+│   ├── Model1.html
+│   ├── Water.html
+│   └── Detail.html
+├── static/
+│   └── images/              # UI & chart assets
+├── scripts/                 # Training, verification & setup scripts
+│   ├── retrain.py
+│   ├── train.py
+│   ├── check_models.py
+│   ├── test_models.py
+│   ├── setup_and_run.bat
+│   └── install_and_test.bat
+├── notebooks/
+│   └── finalferti.ipynb     # Model exploration & training notebook
+└── docs/
+    └── pdf.pdf              # Project report
+```
+
+## Quick Start
+
+```bash
+pip install -r requirements.txt
+python scripts/retrain.py    # Optional: retrain & save models to models/
+python main.py               # Starts Flask app at http://127.0.0.1:5000
+```
+
+---
+
+## Overview
 
 # Fertilizer Recommendation:
 Fertilizer recommendation is the process of suggesting the most suitable types and quantities of fertilizers based on factors such as soil composition, temperature, humidity, moisture, and crop type. This project aims to automate this process for the benefit of farmers.
